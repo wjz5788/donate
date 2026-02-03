@@ -1,0 +1,4 @@
+# One word/phrase per line. Lines starting with # are ignored.
+# Whitelist phrases: will be removed from the raw text before scanning.
+禁毒宣传
+反赌博

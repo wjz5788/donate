@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  app:
+    build: ./app
+    restart: always
+    environment:
+      - APP_SECRET=${APP_SECRET}
+      - JWT_SECRET=${JWT_SECRET}
+      - DB_PATH=/data/data.db
+      - BASE_URL=${BASE_URL}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - SMTP_FROM=${SMTP_FROM}
+      - VERIFY_TTL_HOURS=${VERIFY_TTL_HOURS}
+      - RESET_TTL_MINUTES=${RESET_TTL_MINUTES}
+    volumes:
+      - ./data:/data
+      - ./app/banned_avatars:/app/banned_avatars
+      - ./app/policy.yml:/app/policy.yml
+    networks:
+      - sliceguard-network
+
+  nginx:
+    image: nginx:alpine
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/ssl:/etc/nginx/ssl
+      - ./data/uploads:/var/www/uploads
+    depends_on:
+      - app
+    networks:
+      - sliceguard-network
+
+networks:
+  sliceguard-network:
+    driver: bridge

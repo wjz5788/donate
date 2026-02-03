@@ -1,0 +1,6 @@
+# One word/phrase per line. Lines starting with # are ignored.
+# High-risk terms.
+毒品
+军火
+色情
+赌博

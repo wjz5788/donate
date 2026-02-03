@@ -1,0 +1,7 @@
+# One word/phrase per line. Lines starting with # are ignored.
+# Gray terms: can be false-positive; usually map to REVIEW.
+暴力
+血腥
+裸聊
+赌场
+带单

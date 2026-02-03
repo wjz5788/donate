@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Stripe-inspired theme configuration */
+@theme {
+  /* Stripe's signature purple */
+  --color-stripe-primary: #635BFF;
+  --color-stripe-primary-hover: #4f47e0;
+  --color-stripe-primary-light: #8B85FF;
+  
+  /* Neutral colors */
+  --color-stripe-dark: #0A2540;
+  --color-stripe-gray: #425466;
+  --color-stripe-light-gray: #F6F9FC;
+  --color-stripe-border: #E6EBF1;
+  
+  /* Semantic colors */
+  --color-stripe-success: #00D4AA;
+  --color-stripe-error: #FF5252;
+  --color-stripe-warning: #FFB800;
+  
+  /* Font family - Inter is Stripe's primary font */
+  --font-stripe: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-stripe);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F6F9FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C1C9D2;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A3ACB9;
+}
